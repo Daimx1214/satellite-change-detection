@@ -1,0 +1,70 @@
+{
+ "area_id": "lake_mead_water",
+ "title": "Lake Mead (Boulder Basin) - water level fall",
+ "expected_change": "Water loss / shoreline retreat as Lake Mead fell from Sep 2019 levels to near its historic low in Sep 2022",
+ "sensor": "Sentinel-2 L2A",
+ "t1": {
+  "date": "2019-09-08",
+  "product_id": "S2A_11SPA_20190908_1_L2A",
+  "tile": "11SPA",
+  "cloud_percent": 0.036148,
+  "boa_add_offset": -1000,
+  "file": "t1.tif",
+  "scl_file": "t1_scl.tif",
+  "sha256": "cd697346642bb9da50b794b3e9fad5ea6c259398ab03174ae0a3428183e4628f"
+ },
+ "t2": {
+  "date": "2022-09-22",
+  "product_id": "S2A_11SPA_20220922_0_L2A",
+  "tile": "11SPA",
+  "cloud_percent": 0.243128,
+  "boa_add_offset": -1000,
+  "file": "t2.tif",
+  "scl_file": "t2_scl.tif",
+  "sha256": "083333910769dd6eaf3473ff4dd7951a6ccd3727b5e822e68bbbedab8b9eff9e"
+ },
+ "bbox": [
+  -114.842526,
+  36.039376,
+  -114.717642,
+  36.140738
+ ],
+ "crs": "EPSG:32611",
+ "band_mapping": {
+  "blue": 1,
+  "green": 2,
+  "red": 3,
+  "nir": 4,
+  "swir1": 5
+ },
+ "attribution": "Contains modified Copernicus Sentinel data 2019, 2022",
+ "download_date": "2026-12-21",
+ "source_urls": {
+  "stac_api": "https://earth-search.aws.element84.com/v1/search",
+  "collection": "sentinel-2-l2a",
+  "t1": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2019/9/S2A_11SPA_20190908_1_L2A/granule_metadata.xml"
+  },
+  "t2": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2022/9/S2A_11SPA_20220922_0_L2A/granule_metadata.xml"
+  }
+ },
+ "aoi_note": "11x11 km AOI centred 114.78W 36.09N over Las Vegas Bay / western Boulder Basin, Lake Mead (tile 11SPA holds the main Boulder Basin water body; an earlier 11SQV AOI proved to be mostly south-shore desert). Same platform (Sentinel-2A), same tile 11SPA, both September; 2022 follows the July 2022 historic low water level, so shoreline retreat / water loss is expected. DN stored in ESA convention (Earth Search COG offset restored, see script docstring); reflectance = (DN + boa_add_offset) / 10000.",
+ "aoi_center_lonlat": [
+  -114.78,
+  36.09
+ ],
+ "aoi_size_px": 1100
+}

@@ -1,0 +1,70 @@
+{
+ "area_id": "dubai_urban",
+ "title": "Dubai (Jebel Ali / Dubai South / Palm Jebel Ali) - urban expansion",
+ "expected_change": "Urban expansion and coastal construction (Palm Jebel Ali reclamation restarted, Dubai South growth) 2019 -> 2024",
+ "sensor": "Sentinel-2 L2A",
+ "t1": {
+  "date": "2019-09-26",
+  "product_id": "S2B_40RBN_20190926_1_L2A",
+  "tile": "40RBN",
+  "cloud_percent": 1.05172,
+  "boa_add_offset": -1000,
+  "file": "t1.tif",
+  "scl_file": "t1_scl.tif",
+  "sha256": "6757e703b5dbd184456f722d12096a569ee0634e40e54b994287d1208a79b193"
+ },
+ "t2": {
+  "date": "2024-09-29",
+  "product_id": "S2B_40RBN_20240929_0_L2A",
+  "tile": "40RBN",
+  "cloud_percent": 0.343544,
+  "boa_add_offset": -1000,
+  "file": "t2.tif",
+  "scl_file": "t2_scl.tif",
+  "sha256": "b49913a6f55933e6eac4574a5ed902a9206686ac82bd69d80febcae0e2302d5e"
+ },
+ "bbox": [
+  55.004704,
+  24.919766,
+  55.115181,
+  25.020471
+ ],
+ "crs": "EPSG:32640",
+ "band_mapping": {
+  "blue": 1,
+  "green": 2,
+  "red": 3,
+  "nir": 4,
+  "swir1": 5
+ },
+ "attribution": "Contains modified Copernicus Sentinel data 2019, 2024",
+ "download_date": "2026-12-21",
+ "source_urls": {
+  "stac_api": "https://earth-search.aws.element84.com/v1/search",
+  "collection": "sentinel-2-l2a",
+  "t1": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2019/9/S2B_40RBN_20190926_1_L2A/granule_metadata.xml"
+  },
+  "t2": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/BN/2024/9/S2B_40RBN_20240929_0_L2A/granule_metadata.xml"
+  }
+ },
+ "aoi_note": "11x11 km AOI centred 55.06E 24.97N covering Palm Jebel Ali trunk, Jebel Ali and the western edge of Dubai South (the part of Dubai inside MGRS tile 40RBN, which ends at ~55.13E). Same platform (Sentinel-2B), same tile, both late September. DN stored in ESA convention (Earth Search COG offset restored, see script docstring); reflectance = (DN + boa_add_offset) / 10000.",
+ "aoi_center_lonlat": [
+  55.06,
+  24.97
+ ],
+ "aoi_size_px": 1100
+}

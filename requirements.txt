@@ -1,0 +1,13 @@
+streamlit
+numpy
+scipy
+pandas
+opencv-python-headless
+scikit-image
+rasterio
+matplotlib
+plotly
+Pillow
+reportlab
+streamlit-image-comparison
+pytest

@@ -1,0 +1,79 @@
+============================================================
+ SATELLITE IMAGE CHANGE DETECTION — START HERE
+============================================================
+
+This app compares two satellite images and shows what changed
+on the ground — built-up area, water, or vegetation.
+
+------------------------------------------------------------
+ EASIEST WAY (Windows)
+------------------------------------------------------------
+1. Extract the zip file.
+2. Open the "satellite-change-detection" folder.
+3. DOUBLE-CLICK the "run_windows.bat" file.
+4. On the first run, some packages will install (2-5 minutes;
+   keep the internet on and do not close the black window).
+5. The app will open in your browser. If it does not, type
+   this in Chrome:  http://localhost:8501
+6. On the Home page, click the big button on any area card
+   (for example Dubai): "View this area's result"
+7. The result will appear — the earlier image, the later
+   image, a coloured change map and the headline numbers.
+   Then open "7 · Results", "8 · Map Viewer" and
+   "9 · PDF Report" from the left menu.
+
+WANT TO CHANGE THE COLOUR THEME?
+There are 4 theme buttons at the top of the Home page, and a
+"Colour theme" picker in the left menu (sidebar):
+  - NASA (NASA website blue with red accents) — the default
+  - Dark Premium (black and green)
+  - Blue Professional (light blue)
+  - Purple Gradient (purple)
+Click the one you like and the whole app changes colour
+immediately.
+
+To stop the app, press Ctrl + C in the black window.
+Next time, double-clicking run_windows.bat opens the app
+directly — nothing installs again.
+
+------------------------------------------------------------
+ IF run_windows.bat DOES NOT WORK — RUN THESE COMMANDS
+------------------------------------------------------------
+1. Open the "satellite-change-detection" folder.
+2. Type cmd in the folder address bar and press Enter.
+3. Run these commands one by one:
+
+   python -m venv .venv
+   .venv\Scripts\python.exe -m pip install --timeout 120 --retries 10 -r requirements.txt
+   .venv\Scripts\python.exe -m streamlit run app.py
+
+If the "python" command is not found, install Python from
+python.org/downloads and tick the "Add python.exe to PATH"
+checkbox during installation.
+
+------------------------------------------------------------
+ SLOW INTERNET / INSTALL KEEPS BREAKING?
+------------------------------------------------------------
+If a folder named "wheels" is placed inside this folder, the
+install runs without internet. To do it manually:
+
+   .venv\Scripts\python.exe -m pip install --no-index --find-links wheels -r requirements.txt
+   .venv\Scripts\python.exe -m streamlit run app.py
+
+If the online install breaks, run the same command again —
+already-downloaded packages are reused from cache and it
+continues from where it stopped.
+
+------------------------------------------------------------
+ WHAT IS INSIDE?
+------------------------------------------------------------
+- 4 ready sample areas: Dubai (urban growth), Lake Mead
+  (water loss), Rondonia (forest loss), Sindh (2022 floods)
+  — with real Sentinel-2 satellite images.
+- docs/Project_Report.pdf  — full project report (27 pages)
+- docs/Presentation.pptx   — presentation slides
+- outputs/                 — result maps and reports per area
+- README.md / INSTALL.md   — read these for more detail
+
+The supervisor name on the report cover is blank — fill it in.
+============================================================

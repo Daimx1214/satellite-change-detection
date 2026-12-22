@@ -1,0 +1,70 @@
+{
+ "area_id": "sindh_flood",
+ "title": "Sindh (Dadu / Manchar Lake) - 2022 flood",
+ "expected_change": "Water gain: Sep 2022 flood inundation around Dadu and Manchar Lake versus Sep 2021",
+ "sensor": "Sentinel-2 L2A",
+ "t1": {
+  "date": "2021-09-18",
+  "product_id": "S2A_42RUQ_20210918_1_L2A",
+  "tile": "42RUQ",
+  "cloud_percent": 0.033372,
+  "boa_add_offset": -1000,
+  "file": "t1.tif",
+  "scl_file": "t1_scl.tif",
+  "sha256": "04805581983885338cf21204e8851dbd77228f6e90348b5d3a5ca3c8d99d1d89"
+ },
+ "t2": {
+  "date": "2022-09-10",
+  "product_id": "S2A_42RUQ_20220910_0_L2A",
+  "tile": "42RUQ",
+  "cloud_percent": 0.023595,
+  "boa_add_offset": -1000,
+  "file": "t2.tif",
+  "scl_file": "t2_scl.tif",
+  "sha256": "b34281ea69d1261a8a2f01dc8317539fec8eea1fc8bb02ed657559e4a0117da5"
+ },
+ "bbox": [
+  67.678976,
+  26.625363,
+  67.800747,
+  26.734754
+ ],
+ "crs": "EPSG:32642",
+ "band_mapping": {
+  "blue": 1,
+  "green": 2,
+  "red": 3,
+  "nir": 4,
+  "swir1": 5
+ },
+ "attribution": "Contains modified Copernicus Sentinel data 2021, 2022",
+ "download_date": "2026-12-21",
+ "source_urls": {
+  "stac_api": "https://earth-search.aws.element84.com/v1/search",
+  "collection": "sentinel-2-l2a",
+  "t1": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2021/9/S2A_42RUQ_20210918_1_L2A/granule_metadata.xml"
+  },
+  "t2": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/UQ/2022/9/S2A_42RUQ_20220910_0_L2A/granule_metadata.xml"
+  }
+ },
+ "aoi_note": "12x12 km AOI centred 67.74E 26.68N covering Dadu town, the Indus floodplain west bank and the northern shore of Manchar Lake. Bonus area: a usable low-cloud pair exists (both September, Sentinel-2A, tile 42RUQ, <0.1% scene cloud), with 2022-09-10 shortly after the peak 2022 Sindh flood inundation. DN stored in ESA convention (Earth Search COG offset restored, see script docstring); reflectance = (DN + boa_add_offset) / 10000.",
+ "aoi_center_lonlat": [
+  67.74,
+  26.68
+ ],
+ "aoi_size_px": 1200
+}

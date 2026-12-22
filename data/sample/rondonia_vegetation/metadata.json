@@ -1,0 +1,70 @@
+{
+ "area_id": "rondonia_vegetation",
+ "title": "Rondonia (BR-364 frontier, Porto Velho) - deforestation",
+ "expected_change": "Vegetation loss (deforestation along BR-364 side roads) 2019 -> 2024",
+ "sensor": "Sentinel-2 L2A",
+ "t1": {
+  "date": "2019-08-29",
+  "product_id": "S2B_20LMR_20190829_1_L2A",
+  "tile": "20LMR",
+  "cloud_percent": 0.443841,
+  "boa_add_offset": -1000,
+  "file": "t1.tif",
+  "scl_file": "t1_scl.tif",
+  "sha256": "f3b18d46bd4727a5a62e0d0beff0cdde661455ab7fc1e8763e41bae8d09583c6"
+ },
+ "t2": {
+  "date": "2024-08-22",
+  "product_id": "S2B_20LMR_20240822_0_L2A",
+  "tile": "20LMR",
+  "cloud_percent": 0.089199,
+  "boa_add_offset": -1000,
+  "file": "t2.tif",
+  "scl_file": "t2_scl.tif",
+  "sha256": "c304bfc7562aa2b4a3fa3973103fa2a548375e13e13e020bcc8834291c0fb1a7"
+ },
+ "bbox": [
+  -63.500203,
+  -8.999673,
+  -63.400019,
+  -8.900058
+ ],
+ "crs": "EPSG:32720",
+ "band_mapping": {
+  "blue": 1,
+  "green": 2,
+  "red": 3,
+  "nir": 4,
+  "swir1": 5
+ },
+ "attribution": "Contains modified Copernicus Sentinel data 2019, 2024",
+ "download_date": "2026-12-21",
+ "source_urls": {
+  "stac_api": "https://earth-search.aws.element84.com/v1/search",
+  "collection": "sentinel-2-l2a",
+  "t1": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2019/8/S2B_20LMR_20190829_1_L2A/granule_metadata.xml"
+  },
+  "t2": {
+   "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/B02.tif",
+   "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/B03.tif",
+   "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/B04.tif",
+   "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/B08.tif",
+   "swir1": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/B11.tif",
+   "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/SCL.tif",
+   "granule_metadata": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/MR/2024/8/S2B_20LMR_20240822_0_L2A/granule_metadata.xml"
+  }
+ },
+ "aoi_note": "11x11 km AOI centred 63.45W 8.95S on the BR-364 deforestation frontier between Candeias do Jamari and Itapua do Oeste, Rondonia. The clearer 2019-09-01 scene was rejected: its datastrip covers only a western sliver of the tile (80% nodata). Chosen over Punjab/Multan because dry-season (Aug/Sep) pairs are near cloud-free and forest loss is unambiguous, whereas Multan crop phenology confounds vegetation change. Same platform (Sentinel-2B), same tile 20LMR, dry season both dates. DN stored in ESA convention (Earth Search COG offset restored, see script docstring); reflectance = (DN + boa_add_offset) / 10000.",
+ "aoi_center_lonlat": [
+  -63.45,
+  -8.95
+ ],
+ "aoi_size_px": 1100
+}

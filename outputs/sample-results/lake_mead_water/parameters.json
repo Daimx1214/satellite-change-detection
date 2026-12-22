@@ -1,0 +1,122 @@
+{
+  "area_id": "lake_mead_water",
+  "title": "Lake Mead (Boulder Basin) - water level fall",
+  "products": {
+    "t1": "S2A_11SPA_20190908_1_L2A",
+    "t2": "S2A_11SPA_20220922_0_L2A"
+  },
+  "dates": {
+    "t1": "2019-09-08",
+    "t2": "2022-09-22"
+  },
+  "boa_add_offset": {
+    "t1": -1000,
+    "t2": -1000
+  },
+  "boa_offset_note": "Earth Search COGs already had the baseline>=04.00 BOA offset subtracted (earthsearch:boa_offset_applied); download_sample_data.py restored ESA DN convention (+1000 on non-zero DN), so reflectance = (DN - 1000) / 10000 for every scene here.",
+  "grids_aligned": true,
+  "crs": "EPSG:32611",
+  "bbox": [
+    -114.842526,
+    36.039376,
+    -114.717642,
+    36.140738
+  ],
+  "pixel_area_m2": 100.0,
+  "masked_percent": 1.108,
+  "otsu_threshold": 0.24937117099761963,
+  "parameters": {
+    "reflectance": "(DN + BOA_ADD_OFFSET) / 10000, per-scene verified offset",
+    "scl_bad_classes": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "magnitude_method": "CVA Euclidean over blue,green,red,nir,swir1 reflectance",
+    "denoise": "median 3x3 (blueprint default, mask applied before denoise, identical to app one-click pipeline)",
+    "threshold_method": "Otsu",
+    "clean_min_pixels": 5,
+    "clean_kernel": 3,
+    "classification_priority": "vegetation < urban < water; class 6 = other change; class map partitions the flagged binary change (Feature 6), full thematic gain/loss in analyses_ha",
+    "veg_ndvi_threshold": 0.3,
+    "d_ndvi_threshold": 0.2,
+    "builtup_rule": "NDBI > 0 and NDVI < 0.2 and MNDWI < 0",
+    "water_rule": "MNDWI > 0",
+    "figure_dpi": 200
+  },
+  "stats": {
+    "changed_pixels": 58973,
+    "valid_pixels": 1196588,
+    "percent_change": 4.928,
+    "changed_area_ha": 589.73,
+    "changed_area_km2": 5.8973,
+    "valid_area_ha": 11965.88
+  },
+  "class_rows": [
+    [
+      "Vegetation gain",
+      1349,
+      13.49,
+      0.113
+    ],
+    [
+      "Vegetation loss",
+      276,
+      2.76,
+      0.023
+    ],
+    [
+      "Urban expansion",
+      2967,
+      29.67,
+      0.248
+    ],
+    [
+      "Water gain",
+      739,
+      7.39,
+      0.062
+    ],
+    [
+      "Water loss",
+      38094,
+      380.94,
+      3.184
+    ],
+    [
+      "Other change",
+      15548,
+      155.48,
+      1.299
+    ]
+  ],
+  "analyses_ha": {
+    "vegetation": {
+      "area_t1_ha": 71.47,
+      "area_t2_ha": 56.67,
+      "gain_ha": 48.08,
+      "loss_ha": 62.88,
+      "net_ha": -14.8
+    },
+    "urban": {
+      "area_t1_ha": 5309.45,
+      "area_t2_ha": 6035.71,
+      "gain_ha": 833.23,
+      "loss_ha": 106.97,
+      "net_ha": 726.26
+    },
+    "water": {
+      "area_t1_ha": 6026.14,
+      "area_t2_ha": 5433.43,
+      "gain_ha": 13.34,
+      "loss_ha": 606.05,
+      "net_ha": -592.71
+    }
+  },
+  "processing_time_s": 4.1,
+  "attribution": "Contains modified Copernicus Sentinel data 2019, 2022"
+}
