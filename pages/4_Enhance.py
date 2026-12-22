@@ -9,7 +9,7 @@ import core
 import ui_common as ui
 
 ui.page_setup("4 · Enhance", "Display-only enhancement.", step="Enhance")
-st.info("👀 This page only makes the image clearer to view. It does not change "
+st.info("This page only makes the image clearer to view. It does not change "
         "any result numbers — you may go straight to the next step.")
 aligned = ui.aligned_data()
 if not aligned:
@@ -29,7 +29,7 @@ if composite_kind == "colour-infrared" and "nir" not in b1:
     st.error("Colour-infrared needs a NIR band (not available for Generic RGB).")
 if composite_kind == "swir" and "swir1" not in b1:
     st.error("SWIR composite needs a SWIR1 band (not available for Generic RGB).")
-with st.expander("⚙️ Advanced settings — brightness, contrast, CLAHE"):
+with st.expander("Advanced settings — brightness, contrast, CLAHE"):
     c1, c2, c3 = st.columns(3)
     p_low = c1.slider("Percentile low", 0, 5, int(params.get("percentile_low", 2)))
     p_high = c2.slider("Percentile high", 95, 100, int(params.get("percentile_high", 98)))

@@ -19,7 +19,7 @@ mapping = inputs.get("mapping") or {n: i + 1 for i, n in enumerate(names)}
 boa = inputs.get("boa_offset", 0)
 params = st.session_state["params"]
 
-with st.expander("⚙️ Advanced settings (leave unchanged unless needed)"):
+with st.expander("Advanced settings (leave unchanged unless needed)"):
     c1, c2, c3 = st.columns(3)
     denoise = c1.selectbox("Denoise", ["median", "gaussian", "none"], index=0,
                            help="Median 3x3 removes isolated bad pixels while keeping edges. "
@@ -39,7 +39,7 @@ st.caption("Reflectance: Sentinel-2 (DN + BOA offset)/10000 · Landsat DN x 0.00
            "(fill 0 = NaN) · Generic RGB value/255 (not physical reflectance). "
            "Display stretch 2-98% is display-only.")
 
-if st.button("🧹 Clean the images", type="primary"):
+if st.button("Clean the images", type="primary"):
     try:
         with st.spinner("Converting to reflectance and building valid masks…"):
             params.update({"median_kernel": median_kernel, "gaussian_sigma": sigma,
@@ -48,7 +48,7 @@ if st.button("🧹 Clean the images", type="primary"):
                               hist_match=hist_match)
             ui.invalidate_from("Preprocess")
             ui.mark_done("Preprocess")
-        st.success("✅ Images cleaned. Now press Next step below.")
+        st.success("Images cleaned. Now press Next step below.")
     except Exception as e:
         ui.friendly_error("Preprocessing", e)
 

@@ -17,7 +17,7 @@ names = pre["names"]; params = st.session_state["params"]
 p1, p2 = inputs["t1"]["profile"], inputs["t2"]["profile"]
 georef = bool(p1.get("crs") and p2.get("crs"))
 
-with st.expander("⚙️ Advanced settings (leave unchanged unless needed)"):
+with st.expander("Advanced settings (leave unchanged unless needed)"):
     mode = st.radio("Registration mode", ["Auto", "Georeference", "Feature-based"], horizontal=True,
                     help="Auto picks georeference when both images have a CRS, else ORB feature matching.")
     model = st.radio("Transform model (feature-based)", ["Homography", "Affine"], horizontal=True)
@@ -59,7 +59,7 @@ def finish(bands2_aligned, valid, metrics, method_label):
     ui.invalidate_from("Register")
     ui.mark_done("Register")
 
-if st.button("🎯 Align the images", type="primary"):
+if st.button("Align the images", type="primary"):
     use_geo = mode == "Georeference" or (mode == "Auto" and georef)
     try:
         with st.spinner("Registering T2 onto the T1 grid…"):
@@ -114,7 +114,7 @@ if st.button("🎯 Align the images", type="primary"):
                     "ref_pts": ref_pts, "mov_pts": mov_pts, "H": H}
                 if ok or override:
                     finish(ui.bands_from_stack(warped, names), valid, metrics,
-                           metrics["method"] + (" (override)" if override and not ok else ""))
+                           metrics["method"] + ("(override)" if override and not ok else ""))
                     st.success("Registration accepted.")
                 else:
                     st.warning(f"Metrics miss the target (inliers {inliers}, RMSE {rmse:.2f} px). "
@@ -132,7 +132,7 @@ if metrics:
     inliers = metrics.get("inliers"); rmse = metrics.get("rmse_px")
     c1, c2, c3, c4 = st.columns(4)
     def colour(ok):
-        return "🟢" if ok else "🔴"
+        return "" if ok else ""
     tgt_i = int(params.get("accept_inliers", 30)); tgt_r = float(params.get("accept_rmse", 1.5))
     c1.metric("Good matches", metrics.get("matches", "n/a"))
     c2.metric("Inliers", inliers,

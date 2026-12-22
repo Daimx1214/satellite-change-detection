@@ -68,7 +68,7 @@ def bar_chart(stats, gain_color, loss_color, title):
                       font_color=ui.PALETTE["text"])
     st.plotly_chart(fig, width="stretch", key=f"bar_{title}")
 
-tabs = st.tabs(["🌿 Vegetation", "🏙 Urban", "💧 Water"])
+tabs = st.tabs(["Vegetation", "Urban", "Water"])
 
 with tabs[0]:
     if rgb_only:
@@ -78,7 +78,7 @@ with tabs[0]:
         idx2 = core.vari(b2["green"], b2["red"], b2["blue"])
         title = "VARI (approximate)"
     else:
-        st.success("🌿 NDVI measures vegetation greenness. A higher NDVI means more vegetation. Formula: (NIR-Red)/(NIR+Red).")
+        st.success("NDVI measures vegetation greenness. A higher NDVI means more vegetation. Formula: (NIR-Red)/(NIR+Red).")
         idx1 = core.ndvi(b1["nir"], b1["red"]); idx2 = core.ndvi(b2["nir"], b2["red"])
         title = "NDVI"
     c1, c2, c3 = st.columns(3)

@@ -25,7 +25,7 @@ inputs = st.session_state["inputs"]
 sensor = st.session_state.get("sensor", "")
 rgb_only = sensor == "Generic RGB" or "nir" not in b1
 
-with st.expander("⚙️ Advanced settings (leave unchanged unless needed)"):
+with st.expander("Advanced settings (leave unchanged unless needed)"):
     method = st.selectbox("Detection method",
                           ["CVA (change vector analysis)", "Single-band/index differencing", "Ratio"],
                           index=0)
@@ -67,7 +67,7 @@ def index_array(bands, name):
     if name == "NDBI": return core.ndbi(bands["swir1"], bands["nir"])
     return bands[name]
 
-if st.button("🔍 Detect change", type="primary"):
+if st.button("Detect change", type="primary"):
     try:
         if not selected and method.startswith("CVA"):
             raise ValueError("Select at least one band for CVA.")
@@ -116,7 +116,7 @@ if st.button("🔍 Detect change", type="primary"):
                            "threshold_method": thr_key})
             ui.invalidate_from("Detect Change")
             ui.mark_done("Detect Change")
-        st.success("✅ Change detected! View the map below, then press Next step.")
+        st.success("Change detected! View the map below, then press Next step.")
     except Exception as e:
         ui.friendly_error("Change detection", e)
 

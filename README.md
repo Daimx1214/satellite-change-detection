@@ -1,28 +1,20 @@
 # Satellite Image Change Detection System
 
-Compare two satellite images of the same place, taken in different years, and see exactly what changed on the ground — how much the built-up area grew, whether water increased or decreased, and how much vegetation was gained or lost. The result is a coloured change map, numbers in hectares, and a ready-to-download PDF report.
+My Digital Image Processing project (Daim Ali, 2024-UAM-1809, Muhammad Nawaz Sharif University of Agriculture, Multan). It compares two satellite images of the same place taken in different years and shows what changed — new built-up area, water going up or down, vegetation gained or lost. You get a change map, the numbers in hectares, and a PDF report at the end.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-0B3D91)
-![Streamlit](https://img.shields.io/badge/Streamlit-web%20app-FC3D21)
-![Data](https://img.shields.io/badge/Data-Sentinel--2%20L2A-0B3D91)
-![Tests](https://img.shields.io/badge/tests-86%20passing-2ea44f)
+**Live app:** https://daim-satellite-change-detection.streamlit.app/
 
-**Live demo:** https://daim-satellite-change-detection.streamlit.app/ — open it in your browser, choose a sample area on the Home page, and the result is created automatically (the satellite images download on first use). You can also run the app locally with the steps below.
+Open it, pick a sample area on the Home page, press the button. First click takes a bit because the satellite images download in the background. After that it runs on its own.
 
 ## What it does
 
-You give the app two images of the same place from two different dates. It cleans both images, removes clouds, lines them up pixel for pixel, compares every pixel, and then sorts the changed pixels into vegetation, built-up area and water. At the end you get:
+You give it two images of the same place from two dates. It cleans them, masks out clouds, lines them up pixel for pixel, compares every pixel, and sorts the changed ones into vegetation, built-up area and water. The output is a change map, statistics in hectares and km², a viewer for comparing before/after, and a PDF report you can download.
 
-- a **change map** showing where the change happened,
-- **statistics** — changed pixels, percentage of the valid area, hectares and km²,
-- an interactive viewer to compare the before and after images, and
-- a **PDF report** you can download and submit as it is.
-
-If you do not have your own images, the Home page has four ready-made study areas. Press **"View this area's result"** on any card and the full result is created automatically. Nothing to set, nothing to upload.
+If you do not have images of your own, the Home page has four sample areas I downloaded Sentinel-2 scenes for. Press **"View this area's result"** and it does the whole run. The defaults are what I used for the numbers below, so you do not need to touch any settings.
 
 ## Sample study areas and measured results
 
-All four areas use real Sentinel-2 Level-2A scenes. The numbers below come from actual runs of this app with its default settings, not from estimates.
+All four areas are real Sentinel-2 Level-2A scenes. I ran the app with default settings to get these numbers — they are measured, not estimated. Two honest warnings: in Dubai, bright sand and shallow sea water sometimes get counted as built-up, and in Sindh the muddy flood water is partly missed, so that water area is probably low.
 
 | Study area | Dates compared | Changed area | % of valid area | Headline finding |
 |---|---|---:|---:|---|

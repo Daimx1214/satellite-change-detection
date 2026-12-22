@@ -269,7 +269,7 @@ def test_home_renders_cards_without_local_geotiffs(tmp_path, monkeypatch):
     assert any("View this area's result" in label for label in labels), labels
     texts = " ".join(str(getattr(el, "value", "")) for el in at.markdown)
     assert "No sample areas were found" not in texts
-    assert "Downloads automatically" in texts  # clean placeholder, no broken image
+    assert "It downloads when you press" in texts  # clean placeholder, no broken image
 
 
 def test_build_inputs_fetches_missing_scenes(tmp_path, monkeypatch):

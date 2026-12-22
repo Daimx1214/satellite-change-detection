@@ -62,7 +62,7 @@ overlap_req = st.slider("Minimum overlap between the two images (%)", 30, 100,
                         int(params.get("overlap_requirement", 60)))
 params["overlap_requirement"] = overlap_req
 
-with st.expander("⚙️ Advanced settings — Band mapping (leave unchanged unless needed)"):
+with st.expander("Advanced settings — Band mapping (leave unchanged unless needed)"):
     st.caption("Pre-filled from the sensor choice: " +
                ", ".join(f"{n} = {labels.get(n, n)}" for n in names) +
                ". Change the indices if your stack is ordered differently.")
@@ -178,16 +178,16 @@ if len(inputs) == 2:
 
     st.subheader("Check: is everything ready?")
     for e in errors:
-        st.error("✗ " + e)
+        st.error("" + e)
     for w in warnings:
-        st.warning("⚠ " + w)
+        st.warning("" + w)
     if not errors:
-        st.markdown('<span class="scd-badge scd-ready">✓ Ready</span>', unsafe_allow_html=True)
+        st.markdown('<span class="scd-badge scd-ready"> Ready</span>', unsafe_allow_html=True)
         for ok in ("Both files opened as rasters", "T1 earlier than T2",
                    "Same band count", "Band mapping within file band count"):
-            st.success("✓ " + ok)
+            st.success("" + ok)
     else:
-        st.markdown('<span class="scd-badge scd-blocked">✗ Blocked</span>', unsafe_allow_html=True)
+        st.markdown('<span class="scd-badge scd-blocked"> Blocked</span>', unsafe_allow_html=True)
 
     if st.button("Next step → Clean the images", type="primary", disabled=bool(errors)):
         previous = st.session_state.get("inputs") or {}
@@ -200,10 +200,10 @@ if len(inputs) == 2:
         if changed:
             ui.invalidate_from("Upload")
         ui.mark_done("Upload")
-        st.success("✅ Images saved. Now press the Next step button below.")
+        st.success("Images saved. Now press the Next step button below.")
 else:
     if not _loaded.get("sample"):
-        st.info("👆 Easiest option: press a sample area button above and the result will be generated automatically. "
+        st.info("Easiest option: press a sample area button above and the result will be generated automatically. "
                 "To use your own images, upload both the earlier (T1) and later (T2) image — "
                 "GeoTIFF (.tif) is best; PNG/JPG also work, but only a vegetation estimate will be available.")
 

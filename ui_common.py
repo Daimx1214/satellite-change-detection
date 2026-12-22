@@ -46,7 +46,7 @@ SAMPLE_ROOT = ROOT / "data" / "sample"
 # the nasa.gov look. Okabe-Ito class colours are unchanged for maps.
 THEMES = {
  "nasa": {
-  "label": "🚀 NASA", "base": "light",
+  "label": "NASA", "base": "light",
   "bg": "#F6F7F9", "surface": "#FFFFFF", "elevated": "#EAF0FA",
   "border": "#C9D4E8", "text": "#1B1B1B", "secondary": "#3D4551",
   "heading": "#000814", "primary": "#0B3D91", "primary_hover": "#082E6E",
@@ -63,7 +63,7 @@ THEMES = {
   "shadow": "rgba(11,61,145,0.16)", "input_bg": "#FFFFFF",
  },
  "dark": {
-  "label": "⚫ Dark Premium", "base": "dark",
+  "label": "Dark Premium", "base": "dark",
   "bg": "#0B0F14", "surface": "#151D27", "elevated": "#1C2836",
   "border": "#2E4156", "text": "#F8FAFC", "secondary": "#B6C6D6",
   "heading": "#FFFFFF", "primary": "#22C55E", "primary_hover": "#4ADE80",
@@ -80,7 +80,7 @@ THEMES = {
   "shadow": "rgba(0,0,0,0.45)", "input_bg": "#0F172A",
  },
  "blue": {
-  "label": "🔵 Blue Professional", "base": "light",
+  "label": "Blue Professional", "base": "light",
   "bg": "#EEF5FF", "surface": "#FFFFFF", "elevated": "#DBEAFE",
   "border": "#B9D2F5", "text": "#0F2A52", "secondary": "#43597A",
   "heading": "#0B2A5B", "primary": "#2563EB", "primary_hover": "#1D4ED8",
@@ -97,7 +97,7 @@ THEMES = {
   "shadow": "rgba(11,42,91,0.14)", "input_bg": "#FFFFFF",
  },
  "purple": {
-  "label": "🟣 Purple Gradient", "base": "light",
+  "label": "Purple Gradient", "base": "light",
   "bg": "#F3EFFF", "surface": "#FFFFFF", "elevated": "#E9E2FF",
   "border": "#D3C2FF", "text": "#2E1065", "secondary": "#55447F",
   "heading": "#2E1065", "primary": "#7C3AED", "primary_hover": "#6D28D9",
@@ -137,8 +137,8 @@ def set_theme(key):
 
 def theme_picker():
     """Visible colour-theme picker (sidebar). Choice persists in session."""
-    st.markdown("**🎨 Colour theme**")
-    st.caption("Change the app colours here — keep the theme you like best.")
+    st.markdown("**Colour theme**")
+    st.caption("Pick whichever one you like; it stays selected.")
     st.selectbox("Choose a colour theme", list(THEMES.keys()),
                  format_func=lambda k: THEMES[k]["label"],
                  key="scd_theme", label_visibility="collapsed")
@@ -146,12 +146,12 @@ def theme_picker():
 
 def theme_buttons():
     """Big theme buttons for the Home hero area."""
-    st.markdown("**🎨 Choose the app colour theme:**")
+    st.markdown("**Colour theme:**")
     cols = st.columns(len(THEMES))
     current = current_theme_key()
     for col, (key, theme) in zip(cols, THEMES.items()):
         with col:
-            label = theme["label"] + (" ✓" if key == current else "")
+            label = theme["label"] + (" (current)" if key == current else "")
             if st.button(label, width="stretch", key=f"theme_btn_{key}",
                          type="primary" if key == current else "secondary"):
                 set_theme(key); st.rerun()
@@ -199,13 +199,13 @@ CLASS_PLAIN = {1: "Vegetation increased", 2: "Vegetation decreased",
                5: "Water decreased", 6: "Other change"}
 SAMPLE_PLAIN = {
  "dubai_urban": ("Dubai — Urban growth",
-                 "How much new buildings, roads and coastal construction there was in Dubai, from 2019 to 2024."),
+                 "Dubai between 2019 and 2024: new buildings, roads and coastal work. One warning — bright sand and shallow sea water confuse the built-up rule here, so check the map before trusting that class."),
  "lake_mead_water": ("Lake Mead (USA) — Water loss",
-                     "How much water this large lake lost from 2019 to 2022, and how far its shores retreated."),
+                     "Lake Mead from 2019 to 2022. The water level dropped a lot in those years and the shoreline moved with it."),
  "rondonia_vegetation": ("Rondônia (Brazil) — Forest loss",
-                         "How much forest was cleared near the Amazon from 2019 to 2024, and how much vegetation was lost."),
+                         "Forest clearing in Rondônia, Brazil, 2019 to 2024. This one has the clearest change signal of the four areas."),
  "sindh_flood": ("Sindh (Dadu / Manchar Lake) — 2022 floods",
-                 "How much land went under water in the 2022 floods, compared with 2021."),
+                 "The 2022 Sindh floods around Dadu and Manchar Lake, compared with the year before. Muddy flood water is harder to pick up than clear water, so the water area is probably a bit under-counted."),
 }
 SENSORS = ["Sentinel-2 L2A", "Landsat 8-9 C2 L2", "Generic RGB"]
 BAND_NAMES = ["blue", "green", "red", "nir", "swir1"]
@@ -514,8 +514,8 @@ def sidebar_stepper(current=None):
     with st.sidebar:
         theme_picker()
         st.divider()
-        st.markdown("### 🛰 Satellite Change")
-        st.caption("Compares two satellite images and shows the change.")
+        st.markdown("### Satellite Change")
+        st.caption("Two images in, change map out.")
         done_count = sum(1 for s in STEPS if ss.get("done", {}).get(s))
         st.caption(f"{done_count} / {len(STEPS)} steps complete")
         st.progress(done_count / len(STEPS))
@@ -530,10 +530,9 @@ def sidebar_stepper(current=None):
             st.markdown(f'<span class="scd-step {cls}">{mark} {STEP_LABELS[step]}</span>',
                         unsafe_allow_html=True)
         st.divider()
-        if st.button("🔄 Start again (Reset)", width="stretch"):
+        if st.button("Start again", width="stretch"):
             reset_session(); st.rerun()
-        st.caption("If you are not sure what to do, press a sample area button on the Home page — "
-                   "everything will be done automatically.")
+        st.caption("Not sure where to start? Use a sample area on the Home page.")
 
 def page_setup(title, caption="", step=None):
     init_state(); inject_css(); sidebar_stepper(current=step); show_notice()
@@ -567,7 +566,7 @@ def next_step_button(step):
             st.caption("When you have finished on this page, go to the next step. "
                        "You can come back using the menu on the left.")
     else:
-        st.success("🎉 This is the final step — download the PDF report to complete your work!")
+        st.success("Last step. Download the PDF report and you are done.")
 
 def empty_state(title, message, next_step=None):
     """Prerequisite empty state: what is missing, why, and the button that fixes it."""
@@ -591,7 +590,7 @@ def require(key, step_label, hint, next_step=None):
 
 def friendly_error(step, exc):
     log.error("Step %s failed:\n%s", step, traceback.format_exc())
-    st.error(f"⚠ There was a problem with {step}: {exc}")
+    st.error(f"There was a problem with {step}: {exc}")
     st.caption("Do not worry — your previous result has not been lost. Try again, "
                "or press a sample area result button on the Home page.")
 
@@ -967,22 +966,21 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
     """Sample area cards in plain language with real thumbnails + headline
     measured results. Returns True if a sample was loaded / pipeline run."""
     areas, problems = discover_sample_areas()
-    st.markdown("## 🌍 Choose an area — the result will be created automatically" if not compact
-                else "## 🌍 Or choose a ready-made sample area")
+    st.markdown("## Sample areas" if not compact
+                else "## Or use a sample area")
     if not areas:
         st.info("No sample areas were found in this copy. Upload your own two images above, "
                 "and the app will do the same work.")
         for problem in problems:
-            st.caption(f"⚠ Sample area skipped — {problem}")
+            st.caption(f"Sample area skipped — {problem}")
         return False
     if any(a.get("needs_download") for a in areas):
-        st.markdown("These are **real satellite images**. Press the large button on any "
-                    "card — the images download automatically the first time, then the "
-                    "app compares them and creates the result map. No account is needed.")
+        st.markdown("Four areas I already downloaded scenes for. Press the button on "
+                    "a card and it runs start to finish. First time takes a while "
+                    "because the images download in the background — give it a minute.")
     else:
-        st.markdown("These are **real satellite images** already included in the app — "
-                    "no download or account is needed. Press the large button on any card, "
-                    "and the app will compare the images and create the result map automatically.")
+        st.markdown("Four areas with the scenes already included. Press the button on "
+                    "a card and it runs start to finish.")
     acted = False
     cols = st.columns(2)
     for i, area in enumerate(areas):
@@ -998,9 +996,9 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                     st.markdown(
                         '<div style="background:linear-gradient(135deg,#000814,#0B3D91);'
                         'color:#FFFFFF;border-radius:12px;padding:42px 16px;'
-                        'text-align:center;font-size:1.05rem">🛰️ Satellite image<br>'
+                        'text-align:center;font-size:1.05rem"> Satellite image preview<br>'
                         '<span style="font-size:0.9rem;opacity:0.85">'
-                        'Downloads automatically when you press the button below'
+                        'It downloads when you press the button below'
                         '</span></div>', unsafe_allow_html=True)
                 st.markdown(f"### {plain_title}")
                 st.markdown(plain_desc)
@@ -1012,7 +1010,7 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                                 f'changed · {head[1]:,.2f} hectares</span>',
                                 unsafe_allow_html=True)
                 if show_pipeline and st.button(
-                        "▶ View this area's result", type="primary", width="stretch",
+                        "View this area's result", type="primary", width="stretch",
                         key=f"{key_prefix}_run_{area['area_id']}",
                         help="The app will clean and align the images, find the changes, "
                              "and create the result automatically."):
@@ -1024,8 +1022,8 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                             apply_sample_area(area)
                             summary = run_full_pipeline()
                         st.session_state["pipeline_summary"] = summary
-                        st.success("✅ The result is ready! See it below, or open "
-                                   "**7 · Results** and **8 · Map Viewer** from the left menu.")
+                        st.success("Done — the result is below. The full numbers are in "
+                                   "**7 · Results**, and **8 · Map Viewer** has the bigger map.")
                         acted = True
                     except Exception as exc:
                         friendly_error("Creating the result", exc)
@@ -1037,14 +1035,13 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                                  else f"Loading {plain_title}…")
                         with st.spinner(_spin):
                             apply_sample_area(area)
-                        st.success("✅ Loaded. Now go to "
-                                   "**2 · Clean Images** in the left menu.")
+                        st.success("Loaded. Next is **2 · Clean Images** in the left menu.")
                         acted = True
                     except Exception as exc:
                         friendly_error("Loading the sample", exc)
                 st.caption(area["attribution"])
     for problem in problems:
-        st.caption(f"⚠ Sample area skipped — {problem}")
+        st.caption(f"Sample area skipped — {problem}")
     if acted:
         st.rerun()
     return acted

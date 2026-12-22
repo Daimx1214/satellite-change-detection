@@ -141,7 +141,7 @@ st.caption(f"Coordinates/scale: image {valid.shape[1]} x {valid.shape[0]} px · 
            f"CRS {profile.get('crs')} · pixel area {pix_area:g} m² · "
            "display copies downsampled to max ~1600 px; analysis uses full resolution.")
 buf = io.BytesIO(); Image.fromarray(right).save(buf, format="PNG")
-st.download_button("📥 Download this image (PNG)", buf.getvalue(),
+st.download_button("Download this image (PNG)", buf.getvalue(),
                    f"viewer_{right_name.replace(' ', '_')}.png", "image/png")
 ui.mark_done("Viewer")
 

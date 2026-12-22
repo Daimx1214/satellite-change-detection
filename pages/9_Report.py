@@ -205,7 +205,7 @@ def make_zip_bytes():
                                "warnings": warnings}, indent=2))
     return buf.getvalue()
 
-if st.button("📄 Generate PDF report", type="primary"):
+if st.button("Generate PDF report", type="primary"):
     try:
         with st.spinner("Building figures and PDF (200 dpi)…"):
             out_dir = os.path.join(st.session_state["temp_dir"], "outputs")
@@ -240,15 +240,15 @@ if st.button("📄 Generate PDF report", type="primary"):
             meta_form.update({"title": title, "author": author, "institution": institution,
                               "supervisor": supervisor, "study_area": study_area})
             ui.mark_done("Report")
-        st.success("✅ PDF report generated. Download it below.")
+        st.success("PDF report generated. Download it below.")
     except Exception as e:
         ui.friendly_error("Report generation", e)
 
 if st.session_state.get("report_pdf"):
-    st.download_button("📥 Download PDF report", st.session_state["report_pdf"],
+    st.download_button("Download PDF report", st.session_state["report_pdf"],
                        "change_detection_report.pdf", "application/pdf", type="primary")
 
-    st.download_button("📥 Download all outputs as ZIP (maps, statistics and report)",
+    st.download_button("Download all outputs as ZIP (maps, statistics and report)",
                        st.session_state.get("report_zip") or make_zip_bytes(),
                        "change_detection_outputs.zip", "application/zip")
 

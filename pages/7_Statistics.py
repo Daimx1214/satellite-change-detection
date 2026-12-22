@@ -53,7 +53,7 @@ _fig.update_layout(title="Change by class (hectares)", height=320,
                    paper_bgcolor=ui.PALETTE["surface"], plot_bgcolor=ui.PALETTE["surface"],
                    font_color=ui.PALETTE["text"], yaxis_title="Area (ha)")
 st.plotly_chart(_fig, width="stretch", key="7_Statistics_class_bar")
-st.download_button("📥 Download statistics (CSV)",
+st.download_button("Download statistics (CSV)",
                    pd.DataFrame(det["class_rows"],
                                 columns=["Class", "Pixels", "Area (ha)", "% of valid"]
                                 ).to_csv(index=False).encode(),
