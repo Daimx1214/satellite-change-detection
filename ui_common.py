@@ -739,8 +739,9 @@ def parse_sample_metadata(meta, base_dir):
             raise ValueError(f"metadata is missing the '{key}' object")
         fname = sub.get("file") or f"{key}.tif"
         path = base / fname
-        if not path.is_file():
-            raise ValueError(f"{key} image file not found: {fname}")
+        # Deployed copy: GeoTIFFs are not in the repo. The area must
+        # still be listed from metadata.json; scenes are downloaded
+        # on first use by core.sample_fetch (see build_sample_inputs).
         scl_name = sub.get("scl_file") or sub.get("mask_file")
         scl_path = (base / scl_name) if scl_name else None
         dates[key] = {
@@ -751,7 +752,8 @@ def parse_sample_metadata(meta, base_dir):
             "boa_add_offset": int(sub.get("boa_add_offset", sub.get("boa_offset", 0)) or 0),
             "file": fname, "path": str(path),
             "scl_file": scl_name,
-            "scl_path": str(scl_path) if scl_path and scl_path.is_file() else None,
+            "scl_path": str(scl_path) if scl_path else None,
+            "local": path.is_file(),
             "sha256": sub.get("sha256") or "",
         }
     if not dates["t1"]["date"] < dates["t2"]["date"]:
@@ -765,6 +767,7 @@ def parse_sample_metadata(meta, base_dir):
             "attribution": meta.get("attribution") or
                            "Contains modified Copernicus Sentinel data.",
             "download_date": meta.get("download_date") or "",
+            "needs_download": not all(dates[k]["local"] for k in ("t1", "t2")),
             "metadata": meta}
 
 def discover_sample_areas(root=None):
@@ -788,10 +791,19 @@ def build_sample_inputs(area):
     produces (see module docstring), from a discovered sample area."""
     sensor, mapping = area["sensor"], dict(area["mapping"])
     # Deployed copy (GitHub/Streamlit Cloud) has no bundled GeoTIFFs:
-    # fetch the same public Sentinel-2 scenes on first use.
+    # fetch the same public Sentinel-2 scenes on first use. If the app
+    # folder is read-only, scenes land in a temp cache dir instead.
     if not all(Path(area[k]["path"]).is_file() for k in ("t1", "t2")):
-        from core.sample_fetch import ensure_sample_files
-        ensure_sample_files(area["dir"])
+        from core.sample_fetch import materialise_sample_area
+        dest = materialise_sample_area(area["dir"])
+        area = dict(area, dir=str(dest))
+        for key in ("t1", "t2"):
+            sub = dict(area[key])
+            sub["path"] = str(dest / sub["file"])
+            if sub.get("scl_file"):
+                sub["scl_path"] = str(dest / sub["scl_file"])
+            sub["local"] = Path(sub["path"]).is_file()
+            area[key] = sub
     inputs, warnings = {}, []
     for key in ("t1", "t2"):
         sub = area[key]
@@ -809,7 +821,7 @@ def build_sample_inputs(area):
                  "profile": profile, "boa_offset": sub["boa_add_offset"],
                  "product_id": sub["product_id"], "tile": sub["tile"],
                  "cloud_percent": sub["cloud_percent"]}
-        if sub.get("scl_path"):
+        if sub.get("scl_path") and Path(sub["scl_path"]).is_file():
             core.open_metadata(sub["scl_path"])
             entry["mask_path"] = sub["scl_path"]
         inputs[key] = entry
@@ -909,15 +921,32 @@ def _cached_thumbnail(path, mtime, size, mapping_json, boa, which):
             which: {"path": path, "boa_add_offset": boa}}
     return sample_thumbnail(area, which=which)
 
+@st.cache_data(show_spinner=False, max_entries=32)
+def _cached_remote_thumbnail(area_id, which, metadata_json, boa):
+    area = {"area_id": area_id, "mapping": {},
+            "bbox": json.loads(metadata_json).get("bbox"),
+            "metadata": json.loads(metadata_json),
+            which: {"path": "", "boa_add_offset": boa}}
+    return _remote_thumbnail(area, which=which)
+
 def _thumbnail_for(area, which="t2"):
     sub = area[which]
+    if Path(sub["path"]).is_file():
+        try:
+            stat = os.stat(sub["path"])
+            return _cached_thumbnail(sub["path"], stat.st_mtime, stat.st_size,
+                                     json.dumps(area["mapping"], sort_keys=True),
+                                     sub["boa_add_offset"], which)
+        except Exception:
+            return sample_thumbnail(area, which=which)
+    # Deployed copy: preview straight from the public COGs (cached).
     try:
-        stat = os.stat(sub["path"])
-        return _cached_thumbnail(sub["path"], stat.st_mtime, stat.st_size,
-                                 json.dumps(area["mapping"], sort_keys=True),
-                                 sub["boa_add_offset"], which)
+        return _cached_remote_thumbnail(
+            area["area_id"], which,
+            json.dumps(area["metadata"], sort_keys=True),
+            sub["boa_add_offset"])
     except Exception:
-        return sample_thumbnail(area, which=which)
+        return None
 
 def _sample_headline(area_id):
     """Measured headline result from outputs/sample-results/<area>/stats.csv."""
@@ -946,9 +975,14 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
         for problem in problems:
             st.caption(f"⚠ Sample area skipped — {problem}")
         return False
-    st.markdown("These are **real satellite images** already included in the app — "
-                "no download or account is needed. Press the large button on any card, "
-                "and the app will compare the images and create the result map automatically.")
+    if any(a.get("needs_download") for a in areas):
+        st.markdown("These are **real satellite images**. Press the large button on any "
+                    "card — the images download automatically the first time, then the "
+                    "app compares them and creates the result map. No account is needed.")
+    else:
+        st.markdown("These are **real satellite images** already included in the app — "
+                    "no download or account is needed. Press the large button on any card, "
+                    "and the app will compare the images and create the result map automatically.")
     acted = False
     cols = st.columns(2)
     for i, area in enumerate(areas):
@@ -960,6 +994,14 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                 if thumb is not None:
                     st.image(thumb, width="stretch",
                              caption=f"{plain_title.split('—')[0].strip()} — later image ({area['t2']['date'].year})")
+                else:
+                    st.markdown(
+                        '<div style="background:linear-gradient(135deg,#000814,#0B3D91);'
+                        'color:#FFFFFF;border-radius:12px;padding:42px 16px;'
+                        'text-align:center;font-size:1.05rem">🛰️ Satellite image<br>'
+                        '<span style="font-size:0.9rem;opacity:0.85">'
+                        'Downloads automatically when you press the button below'
+                        '</span></div>', unsafe_allow_html=True)
                 st.markdown(f"### {plain_title}")
                 st.markdown(plain_desc)
                 st.markdown(f"**Earlier image:** {area['t1']['date']} &nbsp;·&nbsp; "
@@ -975,7 +1017,10 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                         help="The app will clean and align the images, find the changes, "
                              "and create the result automatically."):
                     try:
-                        with st.spinner("Comparing the images… please wait a moment"):
+                        _spin = ("Downloading satellite images… first time only, "
+                                 "please wait" if area.get("needs_download")
+                                 else "Comparing the images… please wait a moment")
+                        with st.spinner(_spin):
                             apply_sample_area(area)
                             summary = run_full_pipeline()
                         st.session_state["pipeline_summary"] = summary
@@ -987,7 +1032,10 @@ def render_sample_cards(key_prefix="sample", compact=False, show_pipeline=True):
                 if st.button("Load only (I will do the steps myself)",
                              width="stretch", key=f"{key_prefix}_load_{area['area_id']}"):
                     try:
-                        with st.spinner(f"Loading {plain_title}…"):
+                        _spin = ("Downloading satellite images… first time only, "
+                                 "please wait" if area.get("needs_download")
+                                 else f"Loading {plain_title}…")
+                        with st.spinner(_spin):
                             apply_sample_area(area)
                         st.success("✅ Loaded. Now go to "
                                    "**2 · Clean Images** in the left menu.")

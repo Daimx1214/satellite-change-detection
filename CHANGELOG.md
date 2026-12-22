@@ -1,5 +1,14 @@
 # Changelog
 
+## Deployed sample fix + live link — 22 December 2026
+- Live app: https://daim-satellite-change-detection.streamlit.app/
+- Fixed deployed Home showing "No sample areas were found": sample
+  discovery no longer requires local GeoTIFFs, so the four areas are
+  listed from metadata.json and scenes download on first use via
+  core/sample_fetch.py (temp-cache fallback if app dir is read-only).
+- QA: 86 pytest passed; deployed-state simulation (metadata only)
+  fetched Dubai scenes and reproduced 124,815 px / 10.49% / 1,248.15 ha.
+
 ## FINAL v4 — NASA theme + full English UI — 22 December 2026
 User ask: NASA ki websites jaisa colour combination, sahi sa, full 100%.
 - New 4th theme **🚀 NASA**, now the DEFAULT: authentic NASA Blue

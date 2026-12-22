@@ -15,6 +15,9 @@ Attribution: Contains modified Copernicus Sentinel data (per-area years
 are recorded in each metadata.json).
 """
 import json
+import os
+import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -144,3 +147,58 @@ def ensure_sample_files(area_dir):
                         size_px=meta.get("aoi_size_px"))
         fetched.append(sub["file"])
     return fetched
+
+
+def _is_writable(folder):
+    folder = Path(folder)
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        probe = folder / ".scd_write_test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def sample_cache_dir(area_id):
+    """Writable fallback cache (Streamlit Cloud app dir may be read-only)."""
+    root = os.environ.get("SCD_SAMPLE_CACHE_DIR") or str(
+        Path(tempfile.gettempdir()) / "scd-sample-cache")
+    return Path(root) / area_id
+
+
+def materialise_sample_area(area_dir):
+    """Return a folder containing t1/t2 (+SCL) GeoTIFFs for an area.
+
+    Bundled copy: returns ``area_dir`` unchanged. Deployed copy (no
+    GeoTIFFs in the repo): downloads the scenes into ``area_dir`` when
+    writable, otherwise into a temp cache dir, and returns that folder.
+    """
+    area_dir = Path(area_dir)
+    meta = json.loads((area_dir / "metadata.json").read_text(encoding="utf-8"))
+    wanted = []
+    for label in ("t1", "t2"):
+        wanted.append(meta[label]["file"])
+        if meta[label].get("scl_file"):
+            wanted.append(meta[label]["scl_file"])
+    if all((area_dir / name).is_file() for name in wanted):
+        return area_dir
+    dest = area_dir if _is_writable(area_dir) else sample_cache_dir(
+        meta.get("area_id") or area_dir.name)
+    dest.mkdir(parents=True, exist_ok=True)
+    if dest != area_dir and not (dest / "metadata.json").is_file():
+        shutil.copyfile(area_dir / "metadata.json", dest / "metadata.json")
+    for label in ("t1", "t2"):
+        sub = meta[label]
+        stack_path = dest / sub["file"]
+        scl_path = dest / sub["scl_file"]
+        if stack_path.is_file() and scl_path.is_file():
+            continue
+        urls = meta["source_urls"][label]
+        with _gdal_env():
+            fetch_scene(urls, meta["bbox"], stack_path, scl_path,
+                        sub.get("boa_add_offset", 0),
+                        center=meta.get("aoi_center_lonlat"),
+                        size_px=meta.get("aoi_size_px"))
+    return dest

@@ -229,3 +229,92 @@ def test_sample_fetch_noop_when_bundled_and_metadata_has_aoi():
         meta = area["metadata"]
         assert meta["aoi_center_lonlat"] and meta["aoi_size_px"] in (1100, 1200)
         assert meta["source_urls"]["t1"]["blue"].startswith("https://")
+
+
+# ---- deployed copy: metadata only, GeoTIFFs downloaded on first use ----
+
+def _metadata_only_area(root, area_id="synthetic_lake"):
+    """Synthetic area with metadata.json but NO GeoTIFFs (deployed state)."""
+    area_dir = _synthetic_area(root, area_id=area_id)
+    meta = json.loads((area_dir / "metadata.json").read_text())
+    meta["source_urls"] = {k: {b: f"https://example.invalid/{k}_{b}.tif"
+                               for b in NAMES + ["scl"]}
+                           for k in ("t1", "t2")}
+    meta["aoi_center_lonlat"] = [0.0, 0.0]
+    meta["aoi_size_px"] = 80
+    (area_dir / "metadata.json").write_text(json.dumps(meta))
+    for tif in area_dir.glob("*.tif"):
+        tif.unlink()
+    return area_dir
+
+
+def test_discovery_lists_metadata_only_areas(tmp_path):
+    _metadata_only_area(tmp_path)
+    areas, problems = ui.discover_sample_areas(tmp_path)
+    assert problems == []
+    assert [a["area_id"] for a in areas] == ["synthetic_lake"]
+    assert areas[0]["needs_download"] is True
+    assert areas[0]["t1"]["local"] is False
+
+
+def test_home_renders_cards_without_local_geotiffs(tmp_path, monkeypatch):
+    _metadata_only_area(tmp_path)
+    monkeypatch.setattr(ui, "SAMPLE_ROOT", tmp_path)
+    monkeypatch.setattr(ui, "_thumbnail_for", lambda area, which="t2": None)
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(os.path.join(ROOT, "app.py"), default_timeout=90)
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    labels = [b.label for b in at.button]
+    assert any("View this area's result" in label for label in labels), labels
+    texts = " ".join(str(getattr(el, "value", "")) for el in at.markdown)
+    assert "No sample areas were found" not in texts
+    assert "Downloads automatically" in texts  # clean placeholder, no broken image
+
+
+def test_build_inputs_fetches_missing_scenes(tmp_path, monkeypatch):
+    import core.sample_fetch as sf
+    # keep a pristine synthetic copy to serve as the "downloaded" scenes
+    src_dir = _synthetic_area(tmp_path / "src")
+    area_dir = _metadata_only_area(tmp_path / "deployed")
+    calls = []
+
+    def fake_fetch(urls, bbox, out_stack, out_scl, boa_offset,
+                   center=None, size_px=None):
+        calls.append(out_stack.name)
+        label = out_stack.stem  # t1 / t2
+        (out_stack).write_bytes((src_dir / f"{label}.tif").read_bytes())
+        (out_scl).write_bytes((src_dir / f"{label}_scl.tif").read_bytes())
+        return out_stack
+
+    monkeypatch.setattr(sf, "fetch_scene", fake_fetch)
+    area = ui.discover_sample_areas(tmp_path / "deployed")[0][0]
+    inputs = ui.build_sample_inputs(area)
+    assert calls == ["t1.tif", "t2.tif"]
+    for key in ("t1", "t2"):
+        assert os.path.isfile(inputs[key]["path"])
+        assert os.path.isfile(inputs[key]["mask_path"])
+        assert inputs[key]["meta"]["count"] == 5
+
+
+def test_materialise_falls_back_to_cache_when_readonly(tmp_path, monkeypatch):
+    import core.sample_fetch as sf
+    src_dir = _synthetic_area(tmp_path / "src")
+    area_dir = _metadata_only_area(tmp_path / "deployed")
+    monkeypatch.setenv("SCD_SAMPLE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setattr(sf, "_is_writable", lambda folder: False)
+
+    def fake_fetch(urls, bbox, out_stack, out_scl, boa_offset,
+                   center=None, size_px=None):
+        label = out_stack.stem
+        (out_stack).write_bytes((src_dir / f"{label}.tif").read_bytes())
+        (out_scl).write_bytes((src_dir / f"{label}_scl.tif").read_bytes())
+        return out_stack
+
+    monkeypatch.setattr(sf, "fetch_scene", fake_fetch)
+    dest = sf.materialise_sample_area(area_dir)
+    assert dest == tmp_path / "cache" / "synthetic_lake"
+    for name in ("t1.tif", "t2.tif", "t1_scl.tif", "t2_scl.tif",
+                 "metadata.json"):
+        assert (dest / name).is_file(), name
+    assert not list(area_dir.glob("*.tif"))  # read-only dir untouched

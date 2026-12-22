@@ -5,9 +5,9 @@ Compare two satellite images of the same place, taken in different years, and se
 ![Python](https://img.shields.io/badge/Python-3.10%2B-0B3D91)
 ![Streamlit](https://img.shields.io/badge/Streamlit-web%20app-FC3D21)
 ![Data](https://img.shields.io/badge/Data-Sentinel--2%20L2A-0B3D91)
-![Tests](https://img.shields.io/badge/tests-82%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-86%20passing-2ea44f)
 
-**Live demo:** deployment on Streamlit Community Cloud is in progress. Until the link is confirmed, run the app locally with the steps below — it takes about two minutes, and the four sample areas work straight away.
+**Live demo:** https://daim-satellite-change-detection.streamlit.app/ — open it in your browser, choose a sample area on the Home page, and the result is created automatically (the satellite images download on first use). You can also run the app locally with the steps below.
 
 ## What it does
 
@@ -87,7 +87,7 @@ An F1 of 0.42 is modest, and that is expected: this is classical thresholding, n
 | Image processing | OpenCV (headless), scikit-image, Pillow |
 | Charts | Matplotlib, Plotly |
 | PDF report | ReportLab |
-| Tests | pytest (82 tests) |
+| Tests | pytest (86 tests) |
 
 ## Project structure
 
